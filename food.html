@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>맛있는 중국 음식 탐험</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: #fcebeb; /* 연한 핑크 배경 */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .food-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid #ffccdd; /* 테두리 */
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .food-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 3px solid #ffd4e1;
+        }
+        .food-name {
+            font-size: 2.5em;
+            color: #d32f2f; /* 강렬한 빨강 */
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .food-pinyin {
+            font-size: 1.1em;
+            color: #777;
+            margin-bottom: 20px;
+        }
+        .food-description {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .next-button {
+            background-color: #e57373; /* 부드러운 빨강 */
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .next-button:hover {
+            background-color: #d32f2f; /* 진한 빨강 */
+            transform: translateY(-2px);
+        }
+        .next-button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="food-card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Peking_duck_in_Beijing.jpg/800px-Peking_duck_in_Beijing.jpg" alt="베이징 카오야 이미지" class="food-image" id="foodImage">
+    <h2 class="food-name" id="foodName">베이징 카오야</h2>
+    <p class="food-pinyin" id="foodPinyin">Běijīng Kǎoyā (北京烤鸭)</p>
+    <p class="food-description" id="foodDescription">
+        바삭하고 윤기 나는 껍질이 일품인 중국 대표 오리 요리입니다.
+        얇게 썬 오리 고기와 껍질을 춘장, 파, 오이채와 함께 밀전병에 싸서 먹으면 환상의 맛을 느낄 수 있어요.
+        중국에 가면 꼭 먹어봐야 할 별미 중 하나입니다!
+    </p>
+    <button class="next-button" onclick="nextFood()">다음 음식 보기</button>
+</div>
+
+<script>
+    const chineseFoods = [
+        {
+            name: "베이징 카오야",
+            pinyin: "Běijīng Kǎoyā (北京烤鸭)",
+            description: "바삭하고 윤기 나는 껍질이 일품인 중국 대표 오리 요리입니다. 얇게 썬 오리 고기와 껍질을 춘장, 파, 오이채와 함께 밀전병에 싸서 먹으면 환상의 맛을 느낄 수 있어요. 중국에 가면 꼭 먹어봐야 할 별미 중 하나입니다!",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Peking_duck_in_Beijing.jpg/800px-Peking_duck_in_Beijing.jpg"
+        },
+        {
+            name: "마파두부",
+            pinyin: "Mápó Dòufu (麻婆豆腐)",
+            description: "매콤하고 얼얼한 맛이 특징인 쓰촨 지방의 대표 요리입니다. 부드러운 두부와 다진 고기를 고추기름, 두반장 등과 함께 볶아 만듭니다. 밥과 함께 먹으면 잃었던 입맛도 돌아오는 마성의 음식이에요!",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Mapo_Tofu.jpg/800px-Mapo_Tofu.jpg"
+        },
+        {
+            name: "딤섬",
+            pinyin: "Diǎnxīn (点心)",
+            description: "작고 다양한 종류의 만두나 간식류를 통칭하는 말입니다. 새우가 들어간 하가우, 돼지고기가 들어간 샤오마이 등 여러 가지 딤섬을 차와 함께 즐기는 홍콩식 브런치를 얌차(飲茶)라고 해요.",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Dimsum_by_David_ng.jpg/800px-Dimsum_by_David_ng.jpg"
+        },
+        {
+            name: "훠궈",
+            pinyin: "Huǒguō (火锅)",
+            description: "끓는 육수에 얇게 썬 고기, 채소, 버섯 등을 익혀 소스에 찍어 먹는 중국식 샤브샤브입니다. 매운 홍탕과 담백한 백탕을 동시에 즐길 수 있는 원앙 훠궈가 특히 인기 많아요. 여럿이 함께 즐기기 좋은 음식입니다!",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Sichuan_Hotpot.jpg/800px-Sichuan_Hotpot.jpg"
+        },
+        {
+            name: "자장면",
+            pinyin: "Zhajiàngmiàn (炸酱面)",
+            description: "한국에서 흔히 먹는 자장면의 원조입니다. 중국 산둥 지방에서 시작된 면 요리로, 춘장에 볶은 고기와 채소를 면 위에 얹어 비벼 먹어요. 한국의 자장면과는 또 다른 담백한 매력이 있답니다.",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Zhajiangmian-shandong.jpg/800px-Zhajiangmian-shandong.jpg"
+        }
+    ];
+
+    let currentFoodIndex = 0;
+
+    function displayFood(index) {
+        const food = chineseFoods[index];
+        document.getElementById('foodImage').src = food.image;
+        document.getElementById('foodImage').alt = food.name + " 이미지";
+        document.getElementById('foodName').innerText = food.name;
+        document.getElementById('foodPinyin').innerText = food.pinyin;
+        document.getElementById('foodDescription').innerText = food.description;
+
+        // 새로운 카드가 로드될 때마다 애니메이션을 다시 시작
+        const foodCard = document.querySelector('.food-card');
+        foodCard.style.animation = 'none'; // 애니메이션 초기화
+        void foodCard.offsetWidth; // DOM reflow 강제 (애니메이션 재시작 트릭)
+        foodCard.style.animation = null; // 애니메이션 다시 적용
+    }
+
+    function nextFood() {
+        currentFoodIndex = (currentFoodIndex + 1) % chineseFoods.length;
+        displayFood(currentFoodIndex);
+    }
+
+    // 페이지 로드 시 첫 번째 음식 표시
+    window.onload = () => {
+        displayFood(currentFoodIndex);
+    };
+</script>
+
+</body>
+</html>

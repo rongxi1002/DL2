@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>중국어 병음 마스터</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; width: 350px; }
+        .hanzi { font-size: 100px; margin: 0; color: #2c3e50; cursor: pointer; }
+        .hanzi:hover { color: #3498db; }
+        .hint { color: #7f8c8d; margin-bottom: 20px; font-size: 1.1rem; }
+        input { width: 100%; padding: 12px; box-sizing: border-box; font-size: 18px; border: 2px solid #ddd; border-radius: 5px; margin-bottom: 15px; text-align: center; }
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        button { padding: 12px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-check { background: #27ae60; color: white; }
+        .btn-speak { background: #3498db; color: white; }
+        .btn-next { background: #95a5a6; color: white; grid-column: span 2; margin-top: 5px; }
+        button:hover { opacity: 0.8; }
+        #result { margin-top: 20px; font-weight: bold; height: 24px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <p style="font-size: 0.9rem; color: #999;">글자를 클릭해도 소리가 납니다</p>
+    <h1 class="hanzi" id="char" onclick="speak()">你好</h1>
+    <div class="hint" id="meaning">안녕 (nǐ hǎo)</div>
+
+    <input type="text" id="userInput" placeholder="병음을 입력하세요" onkeypress="if(event.keyCode==13) check()">
+
+    <div class="btn-group">
+        <button class="btn-check" onclick="check()">정답 확인</button>
+        <button class="btn-speak" onclick="speak()">🔊 발음 듣기</button>
+        <button class="btn-next" onclick="next()">다음 단어로 ▶</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    const quizData = [
+        { word: "你好", pinyin: "nǐ hǎo", mean: "안녕" },
+        { word: "谢谢", pinyin: "xièxie", mean: "감사합니다" },
+        { word: "老师", pinyin: "lǎo shī", mean: "선생님" },
+        { word: "中国", pinyin: "zhōng guó", mean: "중국" },
+        { word: "学生", pinyin: "xué sheng", mean: "학생" }
+    ];
+
+    let current = 0;
+
+    // 발음 기능 (Web Speech API)
+    function speak() {
+        const text = quizData[current].word;
+        // 이전 음성 중단
+        window.speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN'; // 중국어 대륙 발음 설정
+        utterance.rate = 0.8;      // 학습을 위해 약간 느리게 설정
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function check() {
+        const input = document.getElementById('userInput').value.trim().toLowerCase();
+        const answer = quizData[current].pinyin.toLowerCase();
+        const resDiv = document.getElementById('result');
+
+        if (input === answer) {
+            resDiv.innerHTML = "정답입니다! ✨";
+            resDiv.style.color = "#27ae60";
+            speak(); // 정답이면 소리 들려주기
+        } else {
+            resDiv.innerHTML = `오답입니다. 정답: ${answer}`;
+            resDiv.style.color = "#e74c3c";
+        }
+    }
+
+    function next() {
+        current = (current + 1) % quizData.length;
+        document.getElementById('char').innerText = quizData[current].word;
+        document.getElementById('meaning').innerText = `${quizData[current].mean} (${quizData[current].pinyin})`;
+        document.getElementById('userInput').value = "";
+        document.getElementById('result').innerText = "";
+        // 다음 단어로 넘어가면 자동으로 소리 들려주기
+        setTimeout(speak, 300);
+    }
+
+    // 페이지 로드 시 첫 단어 발음 준비
+    window.onload = () => {
+        // 일부 브라우저는 사용자 상호작용 전 자동 재생을 막으므로 첫 클릭 대기
+    };
+</script>
+
+</body>
+</html>

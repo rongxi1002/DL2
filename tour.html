@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>중국 5대 여행지 추천</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .travel-container {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .travel-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+        .content {
+            padding: 30px;
+            text-align: center;
+        }
+        .city-name {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin: 0;
+            font-weight: bold;
+        }
+        .spot-name {
+            font-size: 1.2em;
+            color: #3498db;
+            margin: 5px 0 20px 0;
+        }
+        .description {
+            font-size: 1em;
+            line-height: 1.7;
+            color: #555;
+            min-height: 80px;
+            margin-bottom: 30px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px 20px 20px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="travel-container">
+    <div class="counter" id="counter">1 / 5</div>
+    <img src="" alt="여행지 사진" id="travelImg" class="travel-img">
+    <div class="content">
+        <h2 class="city-name" id="cityName">도시 이름</h2>
+        <div class="spot-name" id="spotName">추천 장소</div>
+        <p class="description" id="description">장소 설명</p>
+    </div>
+    <div class="nav-buttons">
+        <button id="prevBtn" onclick="moveSlide(-1)">이전 장소</button>
+        <button id="nextBtn" onclick="moveSlide(1)">다음 장소</button>
+    </div>
+</div>
+
+<script>
+    const travelData = [
+        {
+            city: "베이징 (Beijing)",
+            spot: "만리장성 (The Great Wall)",
+            desc: "달에서도 보인다는 인류 최대의 건축물입니다! 특히 '팔달령 장성'은 경치가 아름답고 걷기 좋아 전 세계 여행객들이 가장 많이 찾는 코스입니다.",
+            img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+            city: "상하이 (Shanghai)",
+            spot: "와이탄 야경 (The Bund)",
+            desc: "과거와 미래가 공존하는 상하이의 상징입니다. 황푸강을 사이에 두고 유럽식 고건물들과 화려한 마천루들이 뿜어내는 야경은 정말 환상적이에요.",
+            img: "https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+            city: "시안 (Xi'an)",
+            spot: "병마용갱 (Terracotta Army)",
+            desc: "진시황제를 지키기 위해 만들어진 수천 점의 실물 크기 도자기 병사들이 있는 곳입니다. 각기 다른 표정의 병사들을 보면 그 압도적인 규모에 놀라게 됩니다.",
+            img: "https://images.wikimedia.org/wikipedia/commons/thumb/1/10/Qin_Shi_Huang_Terracotta_Army_2023.jpg/800px-Qin_Shi_Huang_Terracotta_Army_2023.jpg"
+        },
+        {
+            city: "장자제 (Zhangjiajie)",
+            spot: "원가계 (Avatar Mountains)",
+            desc: "영화 '아바타'의 배경이 된 신비로운 바위산들입니다. 구름 위로 솟아오른 기암괴석들이 마치 공중에 떠 있는 섬 같은 절경을 연출합니다.",
+            img: "https://images.unsplash.com/photo-1596435348002-39c445690b20?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+            city: "청두 (Chengdu)",
+            spot: "판다 번식 센터 (Giant Panda Base)",
+            desc: "귀여운 자이언트 판다들의 고향입니다! 아기 판다들이 대나무를 먹고 노는 모습을 아주 가까이서 볼 수 있어 남녀노소 모두가 좋아하는 곳입니다.",
+            img: "https://images.unsplash.com/photo-1529927066849-79b791a69825?auto=format&fit=crop&w=800&q=80"
+        }
+    ];
+
+    let currentIndex = 0;
+
+    function updateDisplay(index) {
+        const data = travelData[index];
+        document.getElementById('travelImg').src = data.img;
+        document.getElementById('cityName').innerText = data.city;
+        document.getElementById('spotName').innerText = data.spot;
+        document.getElementById('description').innerText = data.desc;
+        document.getElementById('counter').innerText = `${index + 1} / ${travelData.length}`;
+        
+        // 버튼 비활성화 로직
+        document.getElementById('prevBtn').disabled = (index === 0);
+        document.getElementById('nextBtn').disabled = (index === travelData.length - 1);
+    }
+
+    function moveSlide(step) {
+        currentIndex += step;
+        updateDisplay(currentIndex);
+    }
+
+    // 초기 실행
+    window.onload = () => updateDisplay(0);
+</script>
+
+</body>
+</html>

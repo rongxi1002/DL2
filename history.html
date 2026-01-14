@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>중국 역사 타임머신</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            background-color: #f4f1ea; /* 고전적인 종이 느낌 배경 */
+            color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .history-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 95%;
+            max-width: 650px;
+            border-top: 8px solid #b33939; /* 역사적인 느낌의 붉은색 */
+        }
+        .history-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+        }
+        .era-title {
+            font-size: 2.2em;
+            color: #b33939;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        .era-period {
+            font-size: 1.1em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .era-description {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #34495e;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        button {
+            flex: 1;
+            background-color: #b33939;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #8a2b2b;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<div class="history-card">
+    <img src="" alt="역사 이미지" class="history-image" id="historyImg">
+    <h2 class="era-title" id="eraTitle">시대명</h2>
+    <p class="era-period" id="eraPeriod">연도</p>
+    <p class="era-description" id="eraDesc">설명 내용</p>
+    
+    <div class="nav-buttons">
+        <button onclick="prevEra()" id="prevBtn">이전 시대로</button>
+        <button onclick="nextEra()" id="nextBtn">다음 시대로</button>
+    </div>
+</div>
+
+<script>
+    const historyData = [
+        {
+            title: "진(秦)나라: 최초의 통일",
+            period: "기원전 221년 ~ 기원전 206년",
+            description: "진시황제가 춘추전국시대를 끝내고 중국을 처음으로 통일한 시대입니다. 만리장성을 쌓기 시작했고, 화폐, 도량형(무게와 길이 단위), 문자를 하나로 통일하여 거대한 제국의 기틀을 마련했습니다.",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Terracotta_Army_Chariot.jpg/800px-Terracotta_Army_Chariot.jpg"
+        },
+        {
+            title: "당(唐)나라: 문화의 황금기",
+            period: "618년 ~ 907년",
+            description: "중국 역사상 가장 개방적이고 화려했던 시대입니다. 비단길(실크로드)을 통해 서역과 활발히 교류했으며, 이백과 두보 같은 위대한 시인들이 활동했습니다. 수도 장안은 당시 세계 최대의 국제 도시였습니다.",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Tang_Dynasty_Tri-colored_Glaze.jpg/800px-Tang_Dynasty_Tri-colored_Glaze.jpg"
+        },
+        {
+            title: "원(元)나라: 대제국의 건설",
+            period: "1271년 ~ 1368년",
+            description: "칭기즈칸의 후예인 쿠빌라이칸이 세운 몽골족의 왕조입니다. 중국 역사상 가장 넓은 영토를 차지했으며, 마르코 폴로가 중국을 방문하여 '동방견문록'을 남긴 시기이기도 합니다.",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Yuan_Dynasty_Cavalry.jpg/800px-Yuan_Dynasty_Cavalry.jpg"
+        },
+        {
+            title: "명(明)나라: 자금성과 정화의 항해",
+            period: "1368년 ~ 1644년",
+            description: "한족이 세운 마지막 왕조로, 오늘날 베이징의 상징인 '자금성'을 건설했습니다. 정화라는 인물이 거대한 함대를 이끌고 아프리카까지 진출하여 중국의 위상을 세계에 알렸던 시기입니다.",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Great_Wall_of_China_at_Jinshanling.jpg/800px-Great_Wall_of_China_at_Jinshanling.jpg"
+        },
+        {
+            title: "청(淸)나라: 마지막 제국",
+            period: "1636년 ~ 1912년",
+            description: "만주족이 세운 중국의 마지막 왕조입니다. 강희제, 건륭제 시대에 현재 중국 영토의 대부분을 확정 지었습니다. 하지만 근대화 과정에서 서구 열강의 침입을 겪으며 결국 중화민국으로 교체되었습니다.",
+            image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Summer_Palace_Beijing.jpg/800px-Summer_Palace_Beijing.jpg"
+        }
+    ];
+
+    let currentIndex = 0;
+
+    function updateCard(index) {
+        const era = historyData[index];
+        document.getElementById('historyImg').src = era.image;
+        document.getElementById('eraTitle').innerText = era.title;
+        document.getElementById('eraPeriod').innerText = era.period;
+        document.getElementById('eraDesc').innerText = era.description;
+        
+        // 버튼 활성화/비활성화 제어
+        document.getElementById('prevBtn').disabled = (index === 0);
+        document.getElementById('nextBtn').disabled = (index === historyData.length - 1);
+    }
+
+    function nextEra() {
+        if (currentIndex < historyData.length - 1) {
+            currentIndex++;
+            updateCard(currentIndex);
+        }
+    }
+
+    function prevEra() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateCard(currentIndex);
+        }
+    }
+
+    // 초기 화면 설정
+    window.onload = () => updateCard(0);
+</script>
+
+</body>
+</html>
